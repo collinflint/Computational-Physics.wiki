@@ -1,0 +1,10 @@
+- Imported Modules (Numpy and Matlab)
+- Defined variables
+- Created lists
+- Print statements
+- Formatting print statements to specify variables and decimal places
+- Created functions to complete simple math operations
+- Created for and while loops to sort lists
+- Created conditional statements to assess numbers and return if they met specific criteria
+- Worked with matplotlib in python to perform basic plotting
+- Finally, created a function that contained conditional statements very similar to the previous ones.
