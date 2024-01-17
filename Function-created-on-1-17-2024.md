@@ -1,6 +1,6 @@
 Today, we made this nice function:
 
-'''python
+```python
 def lucky7(test_value):
   """ Check if the input is between 1 and 10, and ==7 """
   if test_value > 10:
@@ -15,4 +15,4 @@ def lucky7(test_value):
   else:
     print("Better luck next time")
     return 0
-'''
+```
