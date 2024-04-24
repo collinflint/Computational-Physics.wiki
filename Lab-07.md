@@ -91,3 +91,54 @@ print(f"This is our result, {trapVal}, and this is our expected value, {actual}"
 
 We then repeated this for 100 x values ranging from -3 to 3. This gave us a value of 0.9972 which is incredibly close to the expected value of 0.997.
 
+In part 5 of the lab, we calculated the area using the monte carlo method. To start, we developed pseudo code to calculate the area of a half circle on the white board. Now with a grasp on what needed to be done, we then began to develop a function called "mcintegrate." This function takes in values for a radius, number of points, and most importantly a conditional True or False Visualize option. When set to True, visualize creates a graph depicting a half circle with points being highlighted blue if they fall below the half circle line and red if they fall above. 
+
+When creating the function, we started by creating the x and y points by utilizing numpys random.uniform function. The x points ranged from the -radius input to positive radius input and the amount of points depends on the input for num. The y points ranged from 0 to radius and also contained the same amount of points as x. Then to determine if the uniform points lied above or below the line of the half circle, we wrote the code that can be seen below:
+
+```Python
+  ptBelow = ypt <= mycircle(xpt,radius)
+  ptAbove = ypt > mycircle(xpt,radius)
+```
+
+This code shows that the point is determined to be below if the y pt is less than or equal to the calculated y value from the "mycircle" function. Similarly, the point is determined to be above if the y pt is greater than or equal to the calculated y value from the "mycircle" function.
+
+The area is then calculated by taking all the points that lie below the line and summing them up. Then dividing the sum by the number of points times 2 times the radius squared. The function returns this value.
+
+The final part of the function is an if statement for when visualize is set to be "True." This if statement creates a scatter plot visualizing the half circle with all of the points lying above and below the line of the half circle. 
+
+Here is the code of "mcintegrate":
+
+```Python
+def mcintegrate(radius = 1, num = 1000, visualize = False):
+
+  xpt = np.random.uniform(-radius, radius, num)
+  ypt = np.random.uniform(0, radius, num)
+
+  ptBelow = ypt <= mycircle(xpt,radius)
+  ptAbove = ypt > mycircle(xpt,radius)
+
+  areaCircle = np.sum(ptBelow) / num * (2 * radius ** 2)
+
+  if visualize == True:
+    plt.figure(figsize=(8, 8))
+
+    # Plot the half circle
+    x = np.linspace(-radius, radius, 100)
+    plt.plot(x, mycircle(x), 'k-', label='Half Circle')
+
+    # Plot points below and above the half circle
+    plt.scatter(xpt[ptBelow], ypt[ptBelow], color='blue', label='Points Below')
+    plt.scatter(xpt[ptAbove], ypt[ptAbove], color='red', label='Points Above')
+
+  return areaCircle
+```
+
+Finally, we tested the mcintegrate function by creating 1000 x values ranging from -2 to 2. Then we created y values by plugging the x values into the "mycircle" function. Next we calculated our area value by plugging in these x and y values into our trap function. Then we calculated the area value utilizing the Monte Carlo method using our newly created "mcintegrate" function. 
+
+The trap function yielded a value of 6.283 while the mcintegrate function yielded a value of 6.344. Additionally, the visualization of the half circle can be seen under the important figures section.
+
+**Important Figures**
+
+![download](https://github.com/collinflint/Computational-Physics/assets/156853956/5f17ce55-9023-47f7-b715-5af7654a0299)
+
+Visualization of the Monte Carlo integration function of a half circle of radius 2.
